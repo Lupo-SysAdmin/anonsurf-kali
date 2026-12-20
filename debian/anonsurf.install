@@ -1,0 +1,15 @@
+configs/onion.pac etc/anonsurf/
+configs/bridges.txt etc/anonsurf/
+configs/anonsurf.cfg etc/anonsurf/
+
+build/release/make-torrc usr/lib/anonsurf/
+build/release/anondaemon usr/lib/anonsurf/
+build/release/safekill usr/lib/anonsurf/
+build/release/dnstool usr/bin/
+
+sys-units/anonsurfd.service usr/lib/systemd/system/
+sys-units/anonsurf-identity.service usr/lib/systemd/system/
+sys-units/anonsurf-recovery.service usr/lib/systemd/system/
+sys-units/tor@default.service.d/anonsurf-recovery.conf usr/lib/systemd/system/tor@default.service.d/
+
+sys-units/90-anonsurf.preset usr/lib/systemd/system-preset/

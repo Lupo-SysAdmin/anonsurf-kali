@@ -1,0 +1,8 @@
+# Upstream config may contain bridge/proxy credentials; do not make it world-readable.
+anonsurf: non-standard-file-perm 0600 != 0644 [etc/anonsurf/anonsurf.cfg]
+# Pre-v6 migration must finish legacy restoration before replacing the daemon.
+anonsurf: maintainer-script-calls-systemctl [preinst:*]
+anonsurf: command-with-path-in-maintainer-script /usr/bin/dnstool (plain script) [preinst:*]
+# This pure-Go helper has no libc dependency; rebuild it for Go security updates.
+# It is compiled with -buildmode=pie; static linking here is intentional.
+anonsurf: statically-linked-binary [usr/lib/anonsurf/safekill]

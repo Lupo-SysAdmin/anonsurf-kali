@@ -1,0 +1,19 @@
+.TH ANONSURF-GUI 1 "December 2026" "AnonSurf for Kali" "User Commands"
+.SH NAME
+anonsurf-gui \- desktop interface for AnonSurf Tor routing
+.SH SYNOPSIS
+.B anonsurf-gui
+.SH DESCRIPTION
+Runs the AnonSurf interface as the current desktop user.
+Administrative service actions request systemd/Polkit authorization.
+Closing the window does not stop routing. Use Stop AnonSurf to restore
+saved network settings.
+.SH FIREWALL
+AnonSurf temporarily replaces IPv4 firewall rules, including UFW rules.
+Do not reload another firewall manager while routing is active.
+Forwarding for virtual machines and containers is blocked.
+.SH SUPPORT
+The Donate button opens Jan Herrera's public PayPal page.
+The application does not process payments.
+.SH SEE ALSO
+.BR anonsurf (1)

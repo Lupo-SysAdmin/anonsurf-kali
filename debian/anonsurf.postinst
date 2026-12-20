@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+# Kali's disable-all preset left recovery disabled in our early private builds.
+# Apply the recovery-only vendor preset once when migrating those builds.
+# Earlier administrator presets and explicit masks remain authoritative.
+if [ "$1" = configure ]; then
+    case "${2:-}" in
+        6.0.1+parrot2+kali1~alpha*|6.0.1+parrot2+kali1~rc1)
+            if [ -z "${DPKG_ROOT:-}" ] && [ -d /run/systemd/system ]; then
+                systemctl daemon-reload
+                case "$(systemctl is-enabled anonsurf-recovery.service 2>/dev/null || true)" in
+                    masked|masked-runtime) ;;
+                    *) systemctl preset --preset-mode=enable-only anonsurf-recovery.service ;;
+                esac
+            fi
+            ;;
+    esac
+fi
+#DEBHELPER#

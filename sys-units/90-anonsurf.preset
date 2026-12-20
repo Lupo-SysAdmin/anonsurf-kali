@@ -1,0 +1,3 @@
+# Restore saved network state after an interrupted session.
+# This does not enable Tor routing at boot.
+enable anonsurf-recovery.service

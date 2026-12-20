@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="34" viewBox="0 0 132 34" role="img" aria-label="English">
+<title>English</title>
+<rect x=".5" y=".5" width="131" height="33" rx="17" fill="#0B202A" stroke="#26758A"/>
+<g transform="translate(13 7)" fill="none" stroke="#65D7EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10" cy="10" r="9"/><ellipse cx="10" cy="10" rx="4" ry="9"/><path d="M1 10h18M3 4h14M3 16h14"/>
+</g>
+<text x="43" y="22" fill="#EAF7FB" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="600">English</text>
+</svg>

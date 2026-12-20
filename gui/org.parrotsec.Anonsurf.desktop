@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=AnonSurf for Kali
+Name[es]=AnonSurf para Kali
+Comment=Community edition for Tor routing on Kali
+Comment[es]=Edición comunitaria para enrutar tráfico por Tor en Kali
+Exec=anonsurf-gui
+Icon=anonsurf
+Terminal=false
+Categories=Network;Security;
+Keywords=Tor;Privacy;Anonymity;Network;
+StartupNotify=true

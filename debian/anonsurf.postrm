@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+if [ "$1" = purge ]; then
+    # Nyx creates this runtime configuration outside dpkg conffiles.
+    rm -f /etc/anonsurf/nyxrc
+    if [ -d /etc/anonsurf ]; then rmdir --ignore-fail-on-non-empty /etc/anonsurf; fi
+fi
+#DEBHELPER#
