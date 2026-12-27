@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 version=$(dpkg-query -W -f='${Version}' anonsurf)
+test "$version" = "$(dpkg-parsechangelog -SVersion)"
 for package in anonsurf-cli anonsurf-gui; do
     test "$(dpkg-query -W -f='${Version}' "$package")" = "$version"
 done

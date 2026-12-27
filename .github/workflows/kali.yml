@@ -35,8 +35,9 @@ jobs:
           cp /tmp/anonsurf_*.dsc /tmp/anonsurf_*.tar.* dist/
           runuser -u builder -- lintian --fail-on error dist/*.dsc
           export DEBIAN_FRONTEND=noninteractive
+          apt-get install -y --no-install-recommends ./dist/anonsurf_*.deb ./dist/anonsurf-cli_*.deb ./dist/anonsurf-gui_*.deb
           rc=0
-          autopkgtest --no-built-binaries --summary=/tmp/test-summary dist/anonsurf_*.deb dist/anonsurf-cli_*.deb dist/anonsurf-gui_*.deb dist/*.dsc -- null || rc=$?
+          autopkgtest --no-built-binaries --summary=/tmp/test-summary dist/*.dsc -- null || rc=$?
           test "$rc" = 0 || test "$rc" = 8
           grep -E "^installed[[:space:]]+PASS" /tmp/test-summary
       - uses: actions/upload-artifact@v4
