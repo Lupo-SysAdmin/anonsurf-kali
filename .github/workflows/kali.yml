@@ -34,7 +34,11 @@ jobs:
           (cd /tmp/source-build && runuser -u builder -- dpkg-buildpackage -S -us -uc -d -nc)
           cp /tmp/anonsurf_*.dsc /tmp/anonsurf_*.tar.* dist/
           runuser -u builder -- lintian --fail-on error dist/*.dsc
-          autopkgtest dist/anonsurf_*.deb dist/anonsurf-cli_*.deb dist/anonsurf-gui_*.deb dist/*.dsc -- null
+          export DEBIAN_FRONTEND=noninteractive
+          rc=0
+          autopkgtest --no-built-binaries --summary=/tmp/test-summary dist/anonsurf_*.deb dist/anonsurf-cli_*.deb dist/anonsurf-gui_*.deb dist/*.dsc -- null || rc=$?
+          test "$rc" = 0 || test "$rc" = 8
+          grep -E "^installed[[:space:]]+PASS" /tmp/test-summary
       - uses: actions/upload-artifact@v4
         with:
           name: anonsurf-kali-amd64

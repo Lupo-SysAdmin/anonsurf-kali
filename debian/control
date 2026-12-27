@@ -6,7 +6,6 @@ Standards-Version: 4.7.2
 Build-Depends:
  debhelper-compat (= 13),
  cmake,
- g++,
  golang-go,
  python3,
  systemd,

@@ -38,4 +38,5 @@ for state in "$firewall_state" "$dns_state" "$tor_state"; do
 	fi
 done
 
+#DEBHELPER#
 exit 0
