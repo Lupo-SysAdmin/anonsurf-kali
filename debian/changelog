@@ -1,3 +1,10 @@
+anonsurf (6.0.1+parrot2+kali2~review1) UNRELEASED; urgency=medium
+
+  * Prepare community submission for Kali review, without donation controls.
+  * Add installed-package smoke tests and source package validation.
+
+ -- Jan Herrera <Lupo-SysAdmin@users.noreply.github.com>  Sat, 26 Dec 2026 12:00:00 -0500
+
 anonsurf (6.0.1+parrot2+kali1) kali-rolling; urgency=medium
 
   * Prepare the final private release from the validated RC2 runtime.

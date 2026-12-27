@@ -49,14 +49,6 @@ Item {
             }
         }
 
-        ActionButton {
-            Layout.preferredWidth: 112
-            Layout.alignment: Qt.AlignVCenter
-            text: "Donate"
-            iconName: "external"
-            tooltip: "Support Jan Herrera's development and maintenance via PayPal. Voluntary contribution."
-            onClicked: ExternalLinks.open("https://paypal.me/ascaniojan")
-        }
 
         IconButton {
             Layout.alignment: Qt.AlignVCenter

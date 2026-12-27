@@ -90,8 +90,7 @@ with tempfile.TemporaryDirectory(prefix='anonsurf-links-') as temp:
 
     about = create('AboutWindow { visible: true }')
     project = 'https://github.com/Lupo-SysAdmin/anonsurf-kali'
-    for text, url in [('Project', project), ('Report issue', project + '/issues'),
-                      ('Support development · PayPal', 'https://paypal.me/ascaniojan')]:
+    for text, url in [('Project', project), ('Report issue', project + '/issues')]:
         click(about, button(about, text), url)
     for url in ['https://github.com/Lupo-SysAdmin',
                 project + '/blob/codex/kali-edition/docs/LICENSE-PROVENANCE.md']:
@@ -101,7 +100,8 @@ with tempfile.TemporaryDirectory(prefix='anonsurf-links-') as temp:
     if os.environ.get('ANONSURF_ABOUT_CAPTURE'):
         assert about.grabWindow().save(os.environ['ANONSURF_ABOUT_CAPTURE'])
     header = create('Window { visible: true; width: 840; height: 100; HeaderBar { anchors.fill: parent } }')
-    click(header, button(header, 'Donate'), 'https://paypal.me/ascaniojan')
+    for window in (header, about):
+        assert not any(str(o.property('text') or '') in ('Donate', 'Support development · PayPal') for o in window.findChildren(QObject))
     # The offscreen desktop rejects external URLs once the capture handler is removed.
     QDesktopServices.unsetUrlHandler('https')
     target = button(about, 'Project')

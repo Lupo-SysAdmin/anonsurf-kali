@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+version=$(dpkg-query -W -f='${Version}' anonsurf)
+for package in anonsurf-cli anonsurf-gui; do
+    test "$(dpkg-query -W -f='${Version}' "$package")" = "$version"
+done
+anonsurf --version | grep -F "$version"
+test -x /usr/bin/anonsurf-gui
+test -x /usr/lib/anonsurf/anondaemon
+test -r /usr/share/applications/org.parrotsec.Anonsurf.desktop
+grep -Fx 'enable anonsurf-recovery.service' /usr/lib/systemd/system-preset/90-anonsurf.preset
+test "$(systemctl is-enabled anonsurfd.service || true)" = disabled

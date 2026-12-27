@@ -125,13 +125,6 @@ Window {
 
         LinkError { Layout.fillWidth: true }
 
-        ActionButton {
-            Layout.fillWidth: true
-            text: "Support development · PayPal"
-            iconName: "external"
-            tooltip: "Voluntary contributions to Jan Herrera. Opens PayPal in your browser."
-            onClicked: ExternalLinks.open("https://paypal.me/ascaniojan")
-        }
 
         RowLayout {
             Layout.fillWidth: true

@@ -13,19 +13,28 @@ jobs:
       - name: Prepare clean Kali environment
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends ca-certificates git build-essential debhelper cmake golang-go python3 systemd bash-completion qt6-base-dev qt6-declarative-dev qml6-module-qtquick-shapes qml6-module-qtquick-controls qml6-module-qtquick-layouts lintian python3-pyside6.qtwidgets python3-pyside6.qtqml python3-pyside6.qtquick
+          apt-get install -y --no-install-recommends ca-certificates git build-essential debhelper cmake golang-go python3 systemd bash-completion qt6-base-dev qt6-declarative-dev qml6-module-qtquick-shapes qml6-module-qtquick-controls qml6-module-qtquick-layouts lintian autopkgtest python3-pyside6.qtwidgets python3-pyside6.qtqml python3-pyside6.qtquick
       - uses: actions/checkout@v4
       - name: Build as an unprivileged user
         run: |
           useradd -m -s /bin/bash builder
           chown -R builder:builder "$GITHUB_WORKSPACE"
           runuser -u builder -- env ANONSURF_BUILD_ROOT=/tmp/anonsurf-ci-build bash tools/build-debs.sh
-      - name: Exercise About and Donate mouse clicks without network access
+      - name: Exercise About mouse clicks without network access
         run: runuser -u builder -- python3 tools/test-about-links.py /tmp/anonsurf-ci-build/source/build/gui
       - name: Validate package metadata
         run: |
           lintian --fail-on error dist/*.changes
           ! dpkg-deb -f dist/anonsurf-gui_*_amd64.deb Depends | grep -w konsole
+      - name: Build source and check installed packages in disposable container
+        run: |
+          mkdir /tmp/source-build
+          git -c safe.directory="$GITHUB_WORKSPACE" archive HEAD | tar -x -C /tmp/source-build
+          chown -R builder:builder /tmp/source-build
+          (cd /tmp/source-build && runuser -u builder -- dpkg-buildpackage -S -us -uc -d -nc)
+          cp /tmp/anonsurf_*.dsc /tmp/anonsurf_*.tar.* dist/
+          runuser -u builder -- lintian --fail-on error dist/*.dsc
+          autopkgtest dist/anonsurf_*.deb dist/anonsurf-cli_*.deb dist/anonsurf-gui_*.deb dist/*.dsc -- null
       - uses: actions/upload-artifact@v4
         with:
           name: anonsurf-kali-amd64

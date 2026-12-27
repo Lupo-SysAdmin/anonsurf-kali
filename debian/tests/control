@@ -1,0 +1,3 @@
+Tests: installed
+Depends: anonsurf, anonsurf-cli, anonsurf-gui
+Restrictions: superficial
