@@ -3,6 +3,14 @@ Upstream-Name: AnonSurf
 Upstream-Contact: Parrot Team <team@parrotsec.org>
 Source: https://gitlab.com/parrotsec/packages/anonsurf/
 
+Files: .clangd .gitlab-ci.yml
+Copyright: 2026, Dario "danterolle" Camonita <danterolle@parrotsec.org>
+License: GPL-3.0+
+Comment:
+ Upstream development configuration introduced in commits c3131c9
+ (.clangd) and 8289c79 (.gitlab-ci.yml). Both files are unchanged
+ from ParrotSec AnonSurf and follow the main project's license.
+
 Files:
   debian/*
 Copyright:

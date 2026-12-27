@@ -1,3 +1,10 @@
+anonsurf (6.0.1+parrot2+kali2~review2) UNRELEASED; urgency=medium
+
+  * Credit Dario Camonita for the upstream clangd and GitLab CI files
+    in debian/copyright.
+
+ -- Jan Herrera <Lupo-SysAdmin@users.noreply.github.com>  Sat, 26 Dec 2026 22:00:00 -0500
+
 anonsurf (6.0.1+parrot2+kali2~review1) UNRELEASED; urgency=medium
 
   * Prepare community submission for Kali review, without donation controls.
